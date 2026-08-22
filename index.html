@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nicole Sparks — Portfolio</title>
+  <style>
+    :root {
+      --ink: #1f2a2e;
+      --cream: #f6f1e8;
+      --lavender: #b8a9c9;
+      --accent: #2f3e46;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    header, section, footer {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+    header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding-top: 40px;
+      padding-bottom: 24px;
+    }
+    h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; margin: 0; }
+    p.lead { font-size: 18px; color: #3a464b; }
+    .tag { display: inline-block; padding: 6px 10px; border-radius: 999px; background: #ece5d8; color: #3a3a3a; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card { background: #fff; border: 1px solid #e6ddd0; border-radius: 14px; padding: 18px; }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
+    .card p { margin: 0; color: #4a555b; }
+    footer { text-align: center; color: #6b7266; font-size: 13px; padding-bottom: 48px; }
+    a { color: #4a3b6b; }
+    @media print {
+      body { background: #fff; }
+      header, section, footer { max-width: 100%; padding: 12px 0; }
+      .card { break-inside: avoid; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <span class="tag">Designer</span>
+      <span class="tag">Brand Systems</span>
+      <span class="tag">Digital + Print</span>
+    </div>
+    <h1>Nicole Sparks</h1>
+    <p class="lead">Digital brand designer focused on clear layout, typography, and campaign-ready creative that works across web, app, and print.</p>
+  </header>
+
+  <section>
+    <div class="grid">
+      <div class="card">
+        <h3>Case Study 1</h3>
+        <p>Brand refresh + campaign toolkit for a consumer brand. Includes typography system, color palette, and social templates.</p>
+      </div>
+      <div class="card">
+        <h3>Case Study 2</h3>
+        <p>Event-branding suite: landing page, email header, Instagram story templates, and print signage.</p>
+      </div>
+      <div class="card">
+        <h3>Case Study 3</h3>
+        <p>Wireframe-to-design handoff for a small-business website rebuild in WordPress with responsive breakpoints.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Portfolio preview — full case studies coming soon.</p>
+  </footer>
+</body>
+</html>
