@@ -1,0 +1,28 @@
+name: Quality & Security Checks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Validate HTML
+        uses: html-validate/html-validate-action@v1
+        with:
+          config: '.htmlvalidate.json'
+      
+      - name: Scan for secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Check for broken links
+        run: |
+          npm install -g htmlproofer
+          htmlproofer index.html --allow-href-hash --check-favicon --check-html
