@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nicole Sparks — Portfolio</title>
+  <title>Nicole Sparks — NicsCreations Portfolio</title>
   <style>
     :root {
-      --ink: #1f2a2e;
+      --indigo: #3c2d7b;
+      --navy: #253b89;
+      --lavender: #d2c9f2;
       --cream: #f6f1e8;
-      --lavender: #b8a9c9;
-      --accent: #2f3e46;
-      --warm: #7c6a5c;
+      --warm-gray: #f2f2f2;
+      --accent: #337ab7;
+      --ink: #1f1f2e;
     }
     * { box-sizing: border-box; }
     body {
@@ -36,8 +38,8 @@
       display: inline-block;
       padding: 5px 10px;
       border-radius: 999px;
-      background: #ece5d8;
-      color: #3a3a3a;
+      background: var(--lavender);
+      color: var(--indigo);
       font-size: 13px;
       margin: 0 6px 6px 0;
     }
@@ -47,11 +49,11 @@
     .project-list { display: flex; flex-direction: column; gap: 18px; }
     .project {
       background: #fff;
-      border: 1px solid #e6ddd0;
+      border: 1px solid var(--lavender);
       border-radius: 16px;
       padding: 20px;
     }
-    .project h3 { margin: 0 0 6px; font-size: 19px; }
+    .project h3 { margin: 0 0 6px; font-size: 19px); }
     .project .context { color: #5c544a; font-size: 14px; margin-bottom: 8px; }
     .project ul { margin: 8px 0 0; padding-left: 18px; color: #3e4538; }
     .project li { margin: 4px 0; }
@@ -61,20 +63,21 @@
       gap: 14px;
     }
     .skill-card {
-      background: #fff;
-      border: 1px solid #e6ddd0;
+      background: var(--warm-gray);
+      border: 1px solid var(--lavender);
       border-radius: 14px;
       padding: 16px;
     }
-    .skill-card h4 { margin: 0 0 6px; font-size: 15px; color: #4a3b6b; }
+    .skill-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--indigo); }
     .skill-card p { margin: 0; color: #4a555b; font-size: 14px; }
     footer {
       text-align: center;
       color: #6b7266;
       font-size: 13px;
       padding-bottom: 56px;
+      border-top: 2px solid var(--lavender);
     }
-    a { color: #4a3b6b; }
+    a { color: var(--accent); }
     @media print {
       body { background: #fff; }
       header, section, footer { max-width: 100%; padding: 14px 0; }
@@ -175,6 +178,7 @@
 
   <footer>
     <p>Built from resume experience · Full case studies coming soon</p>
+    <p>© Nicole Sparks · NicsCreations</p>
   </footer>
 </body>
 </html>
