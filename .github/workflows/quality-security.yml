@@ -1,0 +1,65 @@
+name: Quality & Security Checks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Validate HTML structure
+        run: |
+          echo "Checking HTML structure..."
+          if ! grep -q '<!DOCTYPE html>' index.html; then
+            echo "❌ Missing DOCTYPE"
+            exit 1
+          fi
+          if ! grep -q '<html' index.html; then
+            echo "❌ Missing <html> tag"
+            exit 1
+          fi
+          if ! grep -q '<head>' index.html; then
+            echo "❌ Missing <head> tag"
+            exit 1
+          fi
+          if ! grep -q '<body>' index.html; then
+            echo "❌ Missing <body> tag"
+            exit 1
+          fi
+          if ! grep -q '<title>' index.html; then
+            echo "❌ Missing <title> tag"
+            exit 1
+          fi
+          echo "✅ HTML structure valid"
+      
+      - name: Verify file size
+        run: |
+          SIZE=$(wc -c < index.html)
+          echo "Portfolio size: ${SIZE} bytes"
+          if [ $SIZE -gt 500000 ]; then
+            echo "⚠️ Portfolio file exceeds 500KB"
+            exit 1
+          fi
+          echo "✅ File size OK"
+      
+      - name: Check for basic security issues
+        run: |
+          echo "Checking for common security issues..."
+          
+          # Check for eval/Function usage
+          if grep -q 'eval\s*(' index.html || grep -q 'new\s*Function' index.html; then
+            echo "❌ Found eval() or Function() - potential code injection"
+            exit 1
+          fi
+          
+          # Check for external HTTP resources
+          if grep -q 'http://[^"'"'"'[:space:]]*' index.html; then
+            echo "⚠️ Found HTTP resources - consider HTTPS"
+          fi
+          
+          echo "✅ Basic security checks passed"
